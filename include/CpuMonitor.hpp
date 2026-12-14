@@ -16,4 +16,6 @@ struct CpuStats {
 class CpuMonitor {
 public:
     CpuStats readStats() const;
+
+    double calculateUsage( const CpuStats& previous, const CpuStats& current ) const;   
 };

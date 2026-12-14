@@ -37,3 +37,38 @@ CpuStats CpuMonitor::readStats() const {
 
   return stats;
 }
+
+double CpuMonitor::calculateUsage( const CpuStats& previous, const CpuStats& current ) const {
+ // CPU utilization calculation
+  //
+  // usage = (1 - (delta idle/ delta total)) x 100
+  //
+  // need to calculate pevious total CPU time
+  //                   current total CPU time
+  //                   previous idle CPU time
+  //                   current idle CPU time
+  //                   
+  std::uint64_t previousTotal =
+        previous.user +
+        previous.nice +
+        previous.system +
+        previous.idle +
+        previous.iowait +
+        previous.irq +
+        previous.softirq +
+        previous.steal;
+
+    std::uint64_t currentTotal =
+        current.user +
+        current.nice +
+        current.system +
+        current.idle +
+        current.iowait +
+        current.irq +
+        current.softirq +
+        current.steal;
+
+  // actual calculation
+  return 0.0
+
+}
