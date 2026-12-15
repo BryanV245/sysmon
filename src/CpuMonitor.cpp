@@ -48,7 +48,7 @@ double CpuMonitor::calculateUsage( const CpuStats& previous, const CpuStats& cur
   //                   previous idle CPU time
   //                   current idle CPU time
   //                   
-  std::uint64_t previousTotal =
+    std::uint64_t previousTotal =
         previous.user +
         previous.nice +
         previous.system +
@@ -69,6 +69,10 @@ double CpuMonitor::calculateUsage( const CpuStats& previous, const CpuStats& cur
         current.steal;
 
   // actual calculation
-  return 0.0
+  std::uint64_t delta_total = currentTotal - previousTotal;
+  if (delta_total == 0) { return 0.0; } 
+  std::uint64_t delta_idle = (current.idle - previous.idle) + (current.iowait- previous.iowait);
+
+ return (1.0 - static_cast<double>(delta_idle) / delta_total) * 100.0;
 
 }

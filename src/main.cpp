@@ -1,29 +1,21 @@
+
 #include <iostream>
+#include <thread>
+#include <chrono>
 #include "CpuMonitor.hpp"
+
 int main() {
-    std::cout << "Welcome to SysMon++!" << std::endl;
-    std::cout << "Linux System Monitor v0.1.0" << std::endl;
-    
+    CpuMonitor cpuMonitor;
 
+    CpuStats previous = cpuMonitor.readStats();
 
-    CpuMonitor cpuMonitor;                           //creates a CpuMonitor object
+    std::this_thread::sleep_for(std::chrono::seconds(1));
 
-    CpuStats stats = cpuMonitor.readStats();         //calls the CPU reader
-    
+    CpuStats current = cpuMonitor.readStats();
 
+    double usage = cpuMonitor.calculateUsage(previous, current);
 
-    //displays the results from the CPU reader
-    std::cout << "CPU Statistics:\n";
-    std::cout << "----------------------\n";
-    std::cout << "User:    " << stats.user << '\n';
-    std::cout << "Nice:    " << stats.nice << '\n';
-    std::cout << "System:  " << stats.system << '\n';
-    std::cout << "Idle:    " << stats.idle << '\n';
-    std::cout << "IOWait:  " << stats.iowait << '\n';
-    std::cout << "IRQ:     " << stats.irq << '\n';
-    std::cout << "SoftIRQ: " << stats.softirq << '\n';
-    std::cout << "Steal:   " << stats.steal << '\n';    
-    
+    std::cout << "CPU Usage: " << usage << "%\n";
 
     return 0;
 }
