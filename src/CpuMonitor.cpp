@@ -1,10 +1,11 @@
 #include "CpuMonitor.hpp"
-
+#include <iostream>
 #include <fstream>
 #include <sstream>
 #include <stdexcept> 
 #include <string> 
-
+#include <thread>
+#include <chrono>
 CpuStats CpuMonitor::readStats() const {
   std::ifstream file("/proc/stat");      //opens the linux CPU statistics file
 
@@ -75,4 +76,20 @@ double CpuMonitor::calculateUsage( const CpuStats& previous, const CpuStats& cur
 
  return (1.0 - static_cast<double>(delta_idle) / delta_total) * 100.0;
 
+}
+
+void CpuMonitor::RunUsageMonitor() {
+    CpuStats previous = readStats();
+
+    while (true) {
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+
+        CpuStats current = readStats();
+
+        double usage = calculateUsage(previous, current);
+
+        std::cout << "\rCPU Usage: " << usage << "%   " << std::flush;
+
+        previous = current;
+    }
 }
